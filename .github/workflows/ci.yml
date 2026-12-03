@@ -31,9 +31,9 @@ jobs:
           test -s dist/brand-mark.svg
           grep -q 'Legura' dist/index.html
           pilot=0.0.6
-          tag="v${pilot}-pilot.1"
-          grep -Fq "experimental $pilot pilot" dist/download/index.html
-          if grep -Eq 'v0\.0\.[2345]-pilot\.1|legura-0\.0\.[2345]-' dist/download/index.html; then
+          tag="v${pilot}-pilot.2"
+          grep -Fq "experimental $pilot pilot (Pilot 2)" dist/download/index.html
+          if grep -Eq 'v0\.0\.[23456]-pilot\.1|legura-0\.0\.[2345]-' dist/download/index.html; then
             echo 'Download page still contains a previous pilot version'
             exit 1
           fi
@@ -43,7 +43,7 @@ jobs:
           done
           grep -Fq "/archive/refs/tags/$tag.zip\"" dist/download/index.html
           grep -Fq "/releases/tag/$tag\"" dist/download/index.html
-          grep -Fq '0.8.13' dist/download/index.html
+          grep -Fq '0.8.16' dist/download/index.html
           grep -Fq 'id="upgrade-title"' dist/download/index.html
           grep -Fq 'Do not repeat the fresh-install commands' dist/download/index.html
           grep -Fq "/blob/$tag/docs/native-package-v0.md#schema-changes-isolated-rehearsal\"" dist/download/index.html
