@@ -1,6 +1,6 @@
 page Download() {
-  const version = "0.0.6"
-  const tag = "v" + version + "-pilot.2"
+  const version = "0.0.7"
+  const tag = "v" + version + "-pilot.1"
   const release = "https://github.com/vladanPro/legura/releases"
   const windows = "legura-" + version + "-x86_64-pc-windows-msvc.zip"
   const linux = "legura-" + version + "-x86_64-unknown-linux-gnu.tar.gz"
@@ -11,7 +11,7 @@ page Download() {
     <section class="interior-hero section-wrap">
       <span class="section-kicker">GET LEGURA</span>
       <h1>Try the<br /><em>Legura pilot.</em></h1>
-      <p>{"Download the experimental " + version + " pilot (Pilot 2) for a local evaluation. The native packages do not require Rust, Cargo, Node.js or Docker to run. They are unsigned and are not supported production installers."}</p>
+      <p>{"Download the experimental " + version + " pilot (Pilot 1) for a local evaluation. The native packages do not require Rust, Cargo, Node.js or Docker to run. They are unsigned and are not supported production installers."}</p>
     </section>
     <section class="section-wrap download-grid">
       <article class="download-card download-card--primary">
@@ -79,9 +79,9 @@ page Download() {
       <article class="download-card">
         <span class="download-card__label">EXISTING INSTALLATIONS</span>
         <h2 id="upgrade-title">Back up before moving forward.</h2>
-        <p>Pilot 2 updates Axonyx Runtime to 0.9.1, keeps the admin sidebar fixed on desktop, and adds no new database migrations. Do not repeat the fresh-install commands above on an existing site.</p>
+        <p>Version 0.0.7 lets new installations choose a basic website or start blank. It adds one database migration that does not seed or replace existing content or menus. Do not repeat the fresh-install commands above on an existing site.</p>
         <p>Back up and verify the database together with referenced media. Rehearse the upgrade on an inactive copy, preserve the original installation and rotate session secrets when activating recovery. Never overwrite a running package or its database, media or private configuration.</p>
-        <p>The 0.0.6 backup reader accepts versions 0.0.1 through 0.0.6. Keep your pre-upgrade backup and original package for rollback. The upgrade from the published 0.0.6 Pilot 1 was rehearsed on isolated Windows and Linux installations. Rehearse the upgrade on a copy of your own data, too.</p>
+        <p>The 0.0.7 backup reader accepts versions 0.0.1 through 0.0.7. Version 0.0.6 cannot read new 0.0.7 backups, so keep your pre-upgrade backup and original package for rollback. The upgrade from the published 0.0.6 Pilot 2 was rehearsed on isolated Windows and Linux installations. Rehearse the upgrade on a copy of your own data, too.</p>
         <a href={"https://github.com/vladanPro/legura/blob/" + tag + "/docs/native-package-v0.md#schema-changes-isolated-rehearsal"}>Read the upgrade rehearsal guide <span aria-hidden="true">+</span></a>
       </article>
     </section>
