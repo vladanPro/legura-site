@@ -30,10 +30,10 @@ jobs:
           test -s dist/css/legura-site.css
           test -s dist/brand-mark.svg
           grep -q 'Legura' dist/index.html
-          pilot=0.0.6
-          tag="v${pilot}-pilot.2"
-          grep -Fq "experimental $pilot pilot (Pilot 2)" dist/download/index.html
-          if grep -Eq 'v0\.0\.[23456]-pilot\.1|legura-0\.0\.[2345]-' dist/download/index.html; then
+          pilot=0.0.7
+          tag="v${pilot}-pilot.1"
+          grep -Fq "experimental $pilot pilot (Pilot 1)" dist/download/index.html
+          if grep -Eq 'v0\.0\.[23456]-pilot\.[12]|legura-0\.0\.[23456]-' dist/download/index.html; then
             echo 'Download page still contains a previous pilot version'
             exit 1
           fi
@@ -47,7 +47,7 @@ jobs:
           grep -Fq 'id="upgrade-title"' dist/download/index.html
           grep -Fq 'Do not repeat the fresh-install commands' dist/download/index.html
           grep -Fq "/blob/$tag/docs/native-package-v0.md#schema-changes-isolated-rehearsal\"" dist/download/index.html
-          grep -Fq 'adds no new database migrations' dist/download/index.html
+          grep -Fq 'adds one database migration that does not seed or replace existing content or menus' dist/download/index.html
           grep -Fq 'automatic SEO metadata' dist/roadmap/index.html
           grep -Fq "Available in $pilot pilot" dist/roadmap/index.html
           grep -Fq 'Preview and activate Classic, Alloy or Legura' dist/index.html
