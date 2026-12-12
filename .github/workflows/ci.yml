@@ -30,10 +30,10 @@ jobs:
           test -s dist/css/legura-site.css
           test -s dist/brand-mark.svg
           grep -q 'Legura' dist/index.html
-          pilot=0.0.9
+          pilot=0.0.10
           tag="v${pilot}-pilot.1"
           grep -Fq "experimental $pilot pilot (Pilot 1)" dist/download/index.html
-          if grep -Eq 'v0\.0\.[2345678]-pilot\.[12]|legura-0\.0\.[2345678]-' dist/download/index.html; then
+          if grep -Eq 'v0\.0\.[23456789]-pilot\.[12]|legura-0\.0\.[23456789]-' dist/download/index.html; then
             echo 'Download page still contains a previous pilot version'
             exit 1
           fi
@@ -47,7 +47,9 @@ jobs:
           grep -Fq 'id="upgrade-title"' dist/download/index.html
           grep -Fq 'Do not repeat the fresh-install commands' dist/download/index.html
           grep -Fq "/blob/$tag/docs/native-package-v0.md#schema-changes-isolated-rehearsal\"" dist/download/index.html
-          grep -Fq 'adds Bricktory layout storage without replacing existing page bodies or menus' dist/download/index.html
+          grep -Fq 'adds plugin activation settings without replacing existing posts, pages, media or menus' dist/download/index.html
+          grep -Fq 'Version 0.0.9 cannot read new 0.0.10 backups' dist/download/index.html
+          grep -Fq 'enable or disable Bricktory without restarting' dist/download/index.html
           grep -Fq 'select a public icon from Media' dist/download/index.html
           grep -Fq 'In Customize, set the public homepage' dist/how-it-works/index.html
           grep -Fq 'automatic SEO metadata' dist/roadmap/index.html
