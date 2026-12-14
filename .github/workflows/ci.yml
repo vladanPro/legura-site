@@ -30,10 +30,10 @@ jobs:
           test -s dist/css/legura-site.css
           test -s dist/brand-mark.svg
           grep -q 'Legura' dist/index.html
-          pilot=0.0.10
+          pilot=0.0.11
           tag="v${pilot}-pilot.1"
           grep -Fq "experimental $pilot pilot (Pilot 1)" dist/download/index.html
-          if grep -Eq 'v0\.0\.[23456789]-pilot\.[12]|legura-0\.0\.[23456789]-' dist/download/index.html; then
+          if grep -Eq 'v0\.0\.([2-9]|10)-pilot\.[12]|legura-0\.0\.([2-9]|10)-' dist/download/index.html; then
             echo 'Download page still contains a previous pilot version'
             exit 1
           fi
@@ -43,16 +43,15 @@ jobs:
           done
           grep -Fq "/archive/refs/tags/$tag.zip\"" dist/download/index.html
           grep -Fq "/releases/tag/$tag\"" dist/download/index.html
-          grep -Fq '0.8.17' dist/download/index.html
+          grep -Fq '0.8.18' dist/download/index.html
           grep -Fq 'id="upgrade-title"' dist/download/index.html
           grep -Fq 'Do not repeat the fresh-install commands' dist/download/index.html
           grep -Fq "/blob/$tag/docs/native-package-v0.md#schema-changes-isolated-rehearsal\"" dist/download/index.html
-          grep -Fq 'adds plugin activation settings without replacing existing posts, pages, media or menus' dist/download/index.html
-          grep -Fq 'Version 0.0.9 cannot read new 0.0.10 backups' dist/download/index.html
-          grep -Fq 'enable or disable Bricktory without restarting' dist/download/index.html
-          grep -Fq 'select a public icon from Media' dist/download/index.html
+          grep -Fq 'adds Spark SEO settings without replacing existing posts, pages, media or menus' dist/download/index.html
+          grep -Fq 'Version 0.0.10 cannot read new 0.0.11 backups' dist/download/index.html
+          grep -Fq 'Spark also adds an XML sitemap and sharing metadata' dist/download/index.html
           grep -Fq 'In Customize, set the public homepage' dist/how-it-works/index.html
-          grep -Fq 'automatic SEO metadata' dist/roadmap/index.html
+          grep -Fq 'Enable Spark SEO' dist/roadmap/index.html
           grep -Fq "Available in $pilot pilot" dist/roadmap/index.html
           grep -Fq 'Preview and activate Classic, Alloy or Legura' dist/index.html
           grep -Fq 'Build from the extracted ZIP' dist/download/index.html

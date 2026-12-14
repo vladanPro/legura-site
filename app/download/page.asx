@@ -1,5 +1,6 @@
 page Download() {
-  const version = "0.0.10"
+  const version = "0.0.11"
+  const sourceCli = "0.8.18"
   const tag = "v" + version + "-pilot.1"
   const release = "https://github.com/vladanPro/legura/releases"
   const windows = "legura-" + version + "-x86_64-pc-windows-msvc.zip"
@@ -12,8 +13,8 @@ page Download() {
       <span class="section-kicker">GET LEGURA</span>
       <h1>Try the<br /><em>Legura pilot.</em></h1>
       <p>{"Download the experimental " + version + " pilot (Pilot 1) for a local evaluation. The native packages do not require Rust, Cargo, Node.js or Docker to run. They are unsigned and are not supported production installers."}</p>
-      <p>This pilot adds built-in Plugins administration: enable or disable Bricktory without restarting, inspect a real workspace preview, and open plugin details with Active/Inactive status. Disabling preserves drafts and published layouts. Customize still lets you choose a homepage, preview colors and select a public icon from Media.</p>
-      <p>Plugin details open as a modal with scripts or as a separate page without them. Bricktory editing requires JavaScript. Third-party plugin uploads, a marketplace and Sterling commerce are not included.</p>
+      <p>This pilot adds Spark SEO, a bundled plugin you can enable from the admin. Set search titles and descriptions for the homepage, posts and pages. Spark also adds an XML sitemap and sharing metadata; a published post can use its featured image.</p>
+      <p>Configure the public Site address before opening the sitemap. Noindex removes a post or page from the sitemap but does not make it private. Bricktory remains bundled. Third-party plugin uploads, a marketplace and Sterling commerce are not included.</p>
     </section>
     <section class="section-wrap download-grid">
       <article class="download-card download-card--primary">
@@ -63,7 +64,7 @@ page Download() {
       <article class="download-card">
         <span class="download-card__label">SOURCE / BUILD REQUIRED</span>
         <h2 id="source-download-title">Make Legura your own.</h2>
-        <p>Download the source for the same pilot and edit its .ax, .asx, CSS and Rust files. One source ZIP works for Windows and Linux. To build it, you need Git, Rust and Cargo with a native toolchain, PowerShell 7.4 or later, and Axonyx CLI 0.8.17.</p>
+        <p>{"Download the source for the same pilot and edit its .ax, .asx, CSS and Rust files. One source ZIP works for Windows and Linux. To build it, you need Git, Rust and Cargo with a native toolchain, PowerShell 7.4 or later, and Axonyx CLI " + sourceCli + "."}</p>
         <a href={"https://github.com/vladanPro/legura/archive/refs/tags/" + tag + ".zip"}>Download source ZIP <span aria-hidden="true">+</span></a>
         <a
           class="download-checksum"
@@ -72,7 +73,7 @@ page Download() {
         <details class="download-source__steps">
           <summary>Build from the extracted ZIP</summary>
           <p>Open a terminal in the extracted folder. No clone is needed. When setup opens, read the setup token from the private .env file in that folder.</p>
-          <pre><code>{"cargo install cargo-axonyx --version '=0.8.17' --locked\npwsh -File scripts/local.ps1 -Task prepare\npwsh -File scripts/local.ps1 -Task start"}</code></pre>
+          <pre><code>{"cargo install cargo-axonyx --version '=" + sourceCli + "' --locked\npwsh -File scripts/local.ps1 -Task prepare\npwsh -File scripts/local.ps1 -Task start"}</code></pre>
           <p>Open <code>http://127.0.0.1:3940/setup</code> in your browser.</p>
         </details>
       </article>
@@ -81,9 +82,9 @@ page Download() {
       <article class="download-card">
         <span class="download-card__label">EXISTING INSTALLATIONS</span>
         <h2 id="upgrade-title">Back up before moving forward.</h2>
-        <p>Upgrading from 0.0.9 adds plugin activation settings without replacing existing posts, pages, media or menus. Do not repeat the fresh-install commands above on an existing site.</p>
+        <p>Upgrading from 0.0.10 adds Spark SEO settings without replacing existing posts, pages, media or menus. Do not repeat the fresh-install commands above on an existing site.</p>
         <p>Back up and verify the database together with referenced media. Rehearse the upgrade on an inactive copy, preserve the original installation and rotate session secrets when activating recovery. Never overwrite a running package or its database, media or private configuration.</p>
-        <p>The 0.0.10 backup reader accepts known versions 0.0.1 through 0.0.10, subject to migration, schema, content and media validation. Version 0.0.9 cannot read new 0.0.10 backups, so use your original package and pre-upgrade backup for rollback, not the upgraded database. We rehearsed the upgrade from published 0.0.9 Pilot 1 packages on Windows and Linux, including the old reader refusing a new backup. Rehearse the upgrade on a copy of your own data, too.</p>
+        <p>The 0.0.11 backup reader accepts known versions 0.0.1 through 0.0.11, subject to migration, schema, content and media validation. Version 0.0.10 cannot read new 0.0.11 backups, so use your original package and pre-upgrade backup for rollback, not the upgraded database. Windows and Linux rehearsals from published 0.0.10 Pilot 1 packages verified that Spark settings survived backup, restore and restart. Rehearse the upgrade on a copy of your own data, too.</p>
         <a href={"https://github.com/vladanPro/legura/blob/" + tag + "/docs/native-package-v0.md#schema-changes-isolated-rehearsal"}>Read the upgrade rehearsal guide <span aria-hidden="true">+</span></a>
       </article>
     </section>
